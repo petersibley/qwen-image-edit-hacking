@@ -47,17 +47,32 @@ brew install uv
 ### Python Versions
 ```bash
 uv python install 3.12
+uv python list  # Check available versions
 ```
 
 ### Virtual Environments
 ```bash
+# Create virtual environment in current directory
 uv venv --python 3.12
+
+# Create virtual environment in specific directory
+cd temp && uv venv --python 3.12
 ```
 
 ### Dependencies
 ```bash
 uv add requests numpy
 uv run script.py
+```
+
+### Installing External Packages (Recommended Pattern)
+```bash
+# For external packages like ML models, use uv pip install
+# This works with the virtual environment created by uv venv
+uv pip install package-name
+
+# Run commands in the environment
+uv run command-name
 ```
 
 ### Tools
@@ -85,4 +100,33 @@ uv pip sync requirements.txt
 
 ---
 
-✅ **Agent Mission:** Always generate commands and scripts using `uv` (not `pip` or `easy_install`). Assume **macOS** as the host environment.  
+## Practical Example: ML Model Setup
+Based on successful setup of qwen-image-mps:
+
+```bash
+# 1. Create working directory and virtual environment
+mkdir temp && cd temp
+uv venv --python 3.12
+
+# 2. Install external ML package
+uv pip install qwen-image-mps
+
+# 3. Run the tool
+uv run qwen-image-mps generate -p "your prompt" --fast
+
+# 4. Check Python versions if needed
+uv python list
+```
+
+## Agent Workflow Pattern
+When setting up Python projects:
+
+1. **Always check** if uv is available: `uv --version`
+2. **Create virtual environment** in appropriate directory: `uv venv --python 3.12`
+3. **Install packages** with `uv pip install` for external tools
+4. **Run commands** with `uv run` to use the virtual environment
+5. **Use TodoWrite** to track multi-step setup processes
+
+---
+
+✅ **Agent Mission:** Always generate commands and scripts using `uv` (not `pip` or `easy_install`). Assume **macOS** as the host environment. For ML models and external tools, use the pattern: `uv venv` → `uv pip install` → `uv run`.  
